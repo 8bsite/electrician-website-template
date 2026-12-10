@@ -72,8 +72,8 @@
 @font-face { font-family: "Host Grotesk Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 104.6%; ascent-override: 97.5%; descent-override: 30.6%; line-gap-override: 0%; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--color-6); color: var(--color-1); font-family: var(--font-1); font-size: 16px; line-height: 1.55; font-weight: 400; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 [data-8b-section] { scroll-margin-top: 96px; }
+body { margin: 0; background: var(--color-6); color: var(--color-1); font-family: var(--font-1); font-size: 16px; line-height: 1.55; font-weight: 400; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, h4, p, ol, ul, figure, blockquote, dl, dd { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
@@ -82,6 +82,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .u-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 }
+</style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
 </style>
 <style data-8b-part="system">
 @layer atoms {
@@ -125,7 +130,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .m-icon-btn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--color-2) 22%, transparent); border-radius: var(--radius-3); background: transparent; color: var(--color-2); font-family: var(--font-1); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; font-style: normal; cursor: pointer; isolation: isolate; overflow: hidden; }
 .m-icon-btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-5); clip-path: inset(0 0 100% 100%); transition: clip-path .5s cubic-bezier(.65, 0, .25, 1); }
 .m-icon-btn__lines { position: relative; width: 16px; height: 8px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
-.m-icon-btn[aria-expanded="true"] .m-icon-btn__lines { height: 0; border-bottom: 0; transform: rotate(45deg); }
+:root .m-icon-btn:where(:root:has(#menu:popover-open) #navigation .nav__menu, [aria-expanded="true"]:not(#navigation .nav__menu)) .m-icon-btn__lines { height: 0; border-bottom: 0; transform: rotate(45deg); }
 @media (hover: hover) {
   .m-icon-btn:hover::before { clip-path: inset(0 0 0 0); }
 }
@@ -162,11 +167,11 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
 <style data-8b-part="section:navigation">
 @layer sections {
 #navigation { position: fixed; z-index: 50; inset: 0 0 auto 0; pointer-events: none; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
-#navigation[data-floating] { transform: translateY(calc(-1 * var(--space-1))); }
-#navigation[data-hidden] { transform: translateY(calc(-100% - 24px)); }
-#navigation[data-menu-open] { transform: none; transition: none; }
+:root #navigation:where(#navigation:has(> .navigation-mark-1):has(> .navigation-mark-1.is-in)) { transform: translateY(calc(-1 * var(--space-1))); }
+:root #navigation:where(#navigation[data-8b-hidden]) { transform: translateY(calc(-100% - 24px)); }
+:root #navigation:where(:root:has(#menu:popover-open) #navigation) { transform: none; transition: none; }
 #navigation .nav__bar { pointer-events: auto; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); margin: calc(var(--space-1) + clamp(8px, 1.2vw, 18px)) var(--space-1) 0; padding: 14px var(--space-2); border-radius: var(--radius-1); background: transparent; color: var(--color-2); transition: background-color .3s, box-shadow .3s; }
-#navigation[data-floating] .nav__bar { background: var(--color-1); box-shadow: var(--shadow-1); }
+:root #navigation:where(#navigation:has(> .navigation-mark-1):has(> .navigation-mark-1.is-in)) .nav__bar { background: var(--color-1); box-shadow: var(--shadow-1); }
 #navigation .nav__logo { display: inline-flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; padding: 6px 0; }
 #navigation .nav__mark { width: 22px; height: 22px; fill: var(--color-2); }
 #navigation .nav__links { margin-left: clamp(24px, 9vw, 150px); }
@@ -185,6 +190,10 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
   #navigation .nav__bar { margin-top: calc(var(--space-1) + 4px); padding: 10px 12px 10px 16px; }
 }
 }
+@layer sections {
+#navigation #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #navigation :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -213,9 +222,6 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
 #opening .op-step { display: grid; gap: 10px; align-content: start; counter-increment: op-step; }
 #opening .op-step__no::before { content: counter(op-step); }
 #opening .op-step__no { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; margin-bottom: 6px; }
-#opening .op-second__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
-#opening .op-second__cta .m-btn-2 { min-height: 48px; padding: 12px 22px; border-color: var(--color-2); background: var(--color-2); color: var(--color-1); font-size: 15px; }
-@media (hover: hover) { #opening .op-second__cta .m-btn-2:hover { color: var(--color-2); } }
 @media (max-width: 900px) {
   #opening .op-sheet { padding-top: 92px; }
   #opening .op-hero, #opening .op-second__head { grid-template-columns: 1fr; }
@@ -226,13 +232,9 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
 @media (max-width: 900px) and (max-height: 700px) {
   #opening .op-aside p { display: none; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op-title-wrap { animation: op-rise .95s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
-  #opening .op-aside-wrap { animation: op-rise .95s cubic-bezier(.2, .7, .2, 1) .16s backwards; }
-  #opening .op-photo > img { animation: op-settle 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
-  #opening .op-ground__drift { animation: op-drift 8s ease-in-out infinite alternate; }
-  #opening[data-offscreen] .op-ground__drift { animation-play-state: paused; }
-}
+#opening .op-second__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
+#opening .op-second__cta .m-btn-2 { min-height: 48px; padding: 12px 22px; border-color: var(--color-2); background: var(--color-2); color: var(--color-1); font-size: 15px; }
+@media (hover: hover) { #opening .op-second__cta .m-btn-2:hover { color: var(--color-2); } }
 @keyframes op-rise { from { transform: translateY(26px); } }
 @keyframes op-settle { from { transform: scale(1.07); } }
 @keyframes op-drift { from { transform: translate3d(-44px, -32px, 0); } to { transform: translate3d(44px, 32px, 0); } }
@@ -361,6 +363,7 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
 #night .night__grid { display: none; position: absolute; inset: var(--space-3); gap: 6px; }
 #night .night__panel { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; max-width: 620px; margin-left: clamp(0px, 5vw, 80px); padding: var(--space-2); border-radius: var(--radius-1); background: var(--color-6); }
 #night .night__phone { padding: 6px 0; }
+#night .night__cell { border-radius: var(--radius-3); background: var(--color-5); opacity: .08; }
 @media (max-width: 900px) {
   #night .night__stage { align-items: flex-end; }
   #night .night__panel { margin-left: 0; }
@@ -408,140 +411,200 @@ textarea.m-field__input { resize: vertical; min-height: 110px; }
 #footer .footer__small { padding-top: 22px; border-top: 1px solid var(--color-8); }
 }
 </style>
-
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] [data-8b-motion~="rule"] { --motion-rule-clip: inset(0% 0% 100% 0%); --motion-rule-from: -14px 0px; animation-name: motion-rule-clippath; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="rule"][data-rule-axis="x"] { --motion-rule-clip: inset(0% 100% 0% 0%); --motion-rule-from: 0px 10px; }
-[data-8b-live] [data-8b-motion~="rule"] > * { animation-name: motion-rule-child; animation-duration: 0.8s; animation-delay: calc(0.15s + 0.06s * var(--motion-rule-i, 0)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="rule"] > :nth-child(2) { --motion-rule-i: 1; }
-[data-8b-live] [data-8b-motion~="rule"] > :nth-child(3) { --motion-rule-i: 2; }
-[data-8b-live] [data-8b-motion~="rule"] > :nth-child(4) { --motion-rule-i: 3; }
-[data-8b-live] [data-8b-motion~="rule"] > :nth-child(n+5) { --motion-rule-i: 4; }
-[data-8b-live] [data-8b-motion~="rule"].is-in, [data-8b-live] [data-8b-motion~="rule"].is-in > * { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="lines"] .line__in { animation-name: motion-lines-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="lines"].is-in .line__in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="notch"] { animation-name: motion-notch-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: both; animation-play-state: paused; }
-[data-8b-live] [data-8b-motion~="notch"].is-in { animation-play-state: running; }
-[data-8b-live] [data-8b-motion~="notch"] img { animation-name: motion-notch-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="notch"].is-in img { animation-play-state: running; }
-@keyframes motion-rule-clippath { 0% { clip-path: var(--motion-rule-clip); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
-@keyframes motion-rule-child { 0% { translate: var(--motion-rule-from); } }
-@keyframes motion-lines-line-in-translate { 0% { translate: 0px 1.05lh; } 100% { translate: 0px 0px; } }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); --ease-power3-inout: linear(0, 0.002 12.5%, 0.0058 16.4%, 0.0123 19.8%, 0.0228 23.1%, 0.0371 26.1%, 0.0558 28.9%, 0.0788 31.5%, 0.0949 33%, 0.112 34.4%, 0.1314 35.8%, 0.1516 37.1%, 0.1739 38.4%, 0.1987 39.7%, 0.2239 40.9%, 0.2513 42.1%, 0.2812 43.3%, 0.3109 44.4%, 0.3429 45.5%, 0.3773 46.6%, 0.4426 48.5%, 0.5426 51.1%, 0.5927 52.5%, 0.648 54.2%, 0.7002 56%, 0.729 57.1%, 0.7558 58.2%, 0.8033 60.4%, 0.8451 62.7%, 0.8827 65.2%, 0.9004 66.6%, 0.9172 68.1%, 0.9317 69.6%, 0.945 71.2%, 0.9662 74.5%, 0.9816 78.1%, 0.9912 81.8%, 0.9971 86.2%, 0.9995 91.3%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+[data-8b-motion~="lines"] .line__in { animation-name: motion-lines-line-in-translate; animation-duration: 0.9s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="lines"].is-in .line__in { animation-play-state: running; }
+[data-8b-motion~="notch"] { animation-name: motion-notch-clippath; animation-duration: 1.1s; animation-delay: 0s; animation-timing-function: var(--ease-power3-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="notch"].is-in { animation-play-state: running; }
+[data-8b-motion~="notch"] img { animation-name: motion-notch-img-scale; animation-duration: 1.4s; animation-delay: 0s; animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="notch"].is-in img { animation-play-state: running; }
+@keyframes motion-lines-line-in-translate { 0% { translate: 0px calc(105% + 0.126em); } 100% { translate: 0px 0px; } }
 @keyframes motion-notch-clippath { 0% { clip-path: inset(0% 0% 100% 100%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
 @keyframes motion-notch-img-scale { 0% { scale: 1.16; } 100% { scale: 1; } }
+[data-8b-motion~="rule"] { animation-name: motion-rule-clippath; animation-duration: 0.9s; animation-delay: 0s; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="rule"][data-rule-axis="x"] { animation-name: motion-rule-clippath-x; }
+[data-8b-motion~="rule"] > * { animation-name: motion-rule-child-translate; animation-duration: 0.8s; animation-delay: calc(0.15s + 0.06s * (sibling-index() - 1)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="rule"][data-rule-axis="x"] > * { animation-name: motion-rule-child-translate-x; }
+[data-8b-motion~="rule"].is-in, [data-8b-motion~="rule"].is-in > * { animation-play-state: running; }
+@keyframes motion-rule-clippath { 0% { clip-path: inset(0% 0% 100% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+@keyframes motion-rule-clippath-x { 0% { clip-path: inset(0% 100% 0% 0%); } 99.998% { clip-path: inset(0%); } 100% { clip-path: none; } }
+@keyframes motion-rule-child-translate { 0% { translate: -14px 0px; } 100% { translate: 0px 0px; } }
+@keyframes motion-rule-child-translate-x { 0% { translate: 0px 10px; } 100% { translate: 0px 0px; } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
+<style data-8b-part="scene:rooms" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --rooms-ink { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@keyframes opening-rise { from { transform: translateY(26px); } }
-[data-8b-live] #opening .op-second__head > *, [data-8b-live] #opening .op-step { animation: opening-rise .95s cubic-bezier(.2, .7, .2, 1) backwards; }
-[data-8b-live] #opening .op-second__note { animation-delay: .12s; }
-[data-8b-live] #opening .op-step { animation-delay: calc(.22s + .08s * var(--i, 0)); }
-}
-</style>
-<style data-8b-part="scene:rooms">
-@layer scenes {
-[data-8b-live] #rooms .rooms__frame > figure { z-index: calc(1 + var(--i) * 1); }
-[data-8b-live] #rooms { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); timeline-scope: --rooms-t2, --rooms-t3, --rooms-t4, --rooms-t5, --rooms-t6; }
-[data-8b-live] #rooms .rooms__list > li { view-timeline-inset: 0; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(1) { view-timeline: --rooms-item block; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(2) { view-timeline: --rooms-item block, --rooms-t2 block; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(3) { view-timeline: --rooms-item block, --rooms-t3 block; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(4) { view-timeline: --rooms-item block, --rooms-t4 block; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(5) { view-timeline: --rooms-item block, --rooms-t5 block; }
-[data-8b-live] #rooms .rooms__list > li:nth-of-type(6) { view-timeline: --rooms-item block, --rooms-t6 block; }
-[data-8b-live] #rooms .rooms__list > li > .m-text-3 { color: color-mix(in srgb, var(--color-2) calc(40% + 60% * var(--rooms-ink)), var(--color-1)); animation-name: rooms-h3-m-text-3-color; animation-timeline: --rooms-item; animation-range: cover 22vh cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__list > li:last-of-type > .m-text-3 { animation-name: rooms-h3-m-text-3-color-6; animation-range: cover 22vh cover calc(30% + 3.4vh); }
-[data-8b-live] #rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)), [data-8b-live] #rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > img { animation-range: cover 30vh cover 62vh; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(2) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t2; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(2) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(3) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t3; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(3) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t3; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(4) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t4; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(4) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t4; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(5) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t5; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(5) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t5; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(6) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t6; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
-[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(6) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t6; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-@property --rooms-ink { syntax: "<number>"; inherits: false; initial-value: 0; }
+#rooms .rooms__frame > figure { z-index: calc(1 + var(--i) * 1); }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#rooms { timeline-scope: --rooms-t2, --rooms-t3, --rooms-t4, --rooms-t5, --rooms-t6; }
+#rooms .rooms__list > li { view-timeline-inset: 0; }
+#rooms .rooms__list > li:nth-of-type(1) { view-timeline: --rooms-item block; }
+#rooms .rooms__list > li:nth-of-type(2) { view-timeline: --rooms-item block, --rooms-t2 block; }
+#rooms .rooms__list > li:nth-of-type(3) { view-timeline: --rooms-item block, --rooms-t3 block; }
+#rooms .rooms__list > li:nth-of-type(4) { view-timeline: --rooms-item block, --rooms-t4 block; }
+#rooms .rooms__list > li:nth-of-type(5) { view-timeline: --rooms-item block, --rooms-t5 block; }
+#rooms .rooms__list > li:nth-of-type(6) { view-timeline: --rooms-item block, --rooms-t6 block; }
+#rooms .rooms__list > li > .m-text-3 { color: color-mix(in srgb, var(--color-2) calc(40% + 60% * var(--rooms-ink)), var(--color-1)); animation-name: rooms-h3-m-text-3-color; animation-timeline: --rooms-item; animation-range: cover 22vh cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; }
+#rooms .rooms__list > li:last-of-type > .m-text-3 { animation-name: rooms-h3-m-text-3-color-6; animation-range: cover 22vh cover calc(30% + 3.4vh); }
+#rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)), #rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > img { animation-range: cover 30vh cover 62vh; }
+#rooms .rooms__frame > figure:nth-of-type(2) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t2; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rooms__frame > figure:nth-of-type(2) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#rooms .rooms__frame > figure:nth-of-type(3) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t3; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rooms__frame > figure:nth-of-type(3) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t3; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#rooms .rooms__frame > figure:nth-of-type(4) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t4; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rooms__frame > figure:nth-of-type(4) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t4; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#rooms .rooms__frame > figure:nth-of-type(5) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t5; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rooms__frame > figure:nth-of-type(5) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t5; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+#rooms .rooms__frame > figure:nth-of-type(6) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t6; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+#rooms .rooms__frame > figure:nth-of-type(6) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t6; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
 @keyframes rooms-h3-m-text-3-color { 0% { --rooms-ink: 0; } 30% { --rooms-ink: 1; } 70% { --rooms-ink: 1; } 100% { --rooms-ink: 0; } }
 @keyframes rooms-figure-m-notch-clippath { 0% { clip-path: inset(0% 0% 100% 100%); } 100% { clip-path: inset(0%); } }
 @keyframes rooms-figure-m-notch-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
 @keyframes rooms-h3-m-text-3-color-6 { 0% { --rooms-ink: 0; } 100% { --rooms-ink: 1; } }
 }
-</style>
-<style data-8b-part="scene:charge">
-@layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] #charge .charge__panel { view-timeline: --charge-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #charge .charge__view > img, [data-8b-live] #charge .charge__sheet, [data-8b-live] #charge .charge__tab { animation-timeline: --charge-t1; animation-fill-mode: both; transform: none; }
-[data-8b-live] #charge .charge__view > img { animation-name: charge-div-charge-view-img-scale; animation-range: cover 20vh cover calc(100% - 96vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
-[data-8b-live] #charge .charge__sheet { animation-name: charge-div-charge-sheet-translate; animation-range: cover 20vh cover calc(70% - 61.2vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
-[data-8b-live] #charge .charge__tab { animation-name: charge-aside-charge-tab-translate; animation-range: cover calc(50% - 38vh) cover calc(95% - 90.2vh); animation-timing-function: var(--ease-power3-out); }
-@keyframes charge-div-charge-view-img-scale { 0% { scale: 1.55; } 100% { scale: 1; } }
-@keyframes charge-div-charge-sheet-translate { 0% { translate: 0px 32vh; } 100% { translate: 0px 0px; } }
-@keyframes charge-aside-charge-tab-translate { 0% { translate: var(--charge-travel, 120%) 0px; } 100% { translate: 0px 0px; } }
 }
 </style>
-<style data-8b-part="scene:landlords">
+<style data-8b-part="scene:charge" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #landlords .ll__list > li { view-timeline: --landlords-item block; view-timeline-inset: 0; }
-[data-8b-live] #landlords .ll__list > li > .ll__fill, [data-8b-live] #landlords .ll__list > li > .m-text-4, [data-8b-live] #landlords .ll__state > * { animation-timeline: --landlords-item; animation-range: cover 18vh cover 44vh; animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #landlords .ll__list > li > .ll__fill { animation-name: landlords-span-ll-fill-scale; transform: none; }
-[data-8b-live] #landlords .ll__list > li > .m-text-4 { animation-name: landlords-span-m-text-4-color; }
-[data-8b-live] #landlords .ll__due { display: inline-flex; animation-name: landlords-due; }
-[data-8b-live] #landlords .ll__done { animation-name: landlords-done; }
-@keyframes landlords-due { 0%, 90% { display: inline-flex; } 90.01%, 100% { display: none; } }
-@keyframes landlords-done { 0%, 90% { display: none; } 90.01%, 100% { display: inline-flex; } }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+#charge .charge__panel { view-timeline: --charge-t1 block; view-timeline-inset: 0; container-type: inline-size; }
+#charge .charge__view > img, #charge .charge__sheet, #charge .charge__tab { animation-timeline: --charge-t1; animation-fill-mode: both; transform: none; }
+#charge .charge__view > img { animation-name: charge-div-charge-view-img-scale; animation-range: cover 20vh cover calc(100% - 96vh); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+#charge .charge__sheet { animation-name: charge-div-charge-sheet-translate; animation-range: cover 20vh cover calc(70% - 61.2vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); }
+#charge .charge__tab { animation-range: cover calc(50% - 38vh) cover calc(95% - 90.2vh); animation-timing-function: var(--ease-power3-out); }
+@keyframes charge-div-charge-view-img-scale { 0% { scale: 1.55; } 100% { scale: 1; } }
+@keyframes charge-div-charge-sheet-translate { 0% { translate: 0px 32vh; } 100% { translate: 0px 0px; } }
+@keyframes charge-aside-charge-tab-translate-d { 0% { translate: calc(100cqw + var(--space-2) - min(100cqw, 560px) + 10px) 0px; } 100% { translate: 0px 0px; } }
+@keyframes charge-aside-charge-tab-translate-m { 0% { translate: calc(100% + 34px) 0px; } 100% { translate: 0px 0px; } }
+@media (min-width: 901px) {
+  #charge .charge__tab { animation-name: charge-aside-charge-tab-translate-d; }
+}
+@media (max-width: 900px) {
+  #charge .charge__tab { animation-name: charge-aside-charge-tab-translate-m; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:landlords" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+:root #landlords .ll__row:not(:is(:has(> .landlords-mark-1):has(> .landlords-mark-1.is-in), :has(> .landlords-mark-2):has(> .landlords-mark-2.is-in), :has(> .landlords-mark-3):has(> .landlords-mark-3.is-in), :has(> .landlords-mark-4):has(> .landlords-mark-4.is-in), :has(> .landlords-mark-5):has(> .landlords-mark-5.is-in))) .ll__due { display: inline-flex; }
+:root #landlords .ll__row:not(:is(:has(> .landlords-mark-1):has(> .landlords-mark-1.is-in), :has(> .landlords-mark-2):has(> .landlords-mark-2.is-in), :has(> .landlords-mark-3):has(> .landlords-mark-3.is-in), :has(> .landlords-mark-4):has(> .landlords-mark-4.is-in), :has(> .landlords-mark-5):has(> .landlords-mark-5.is-in))) .ll__done { display: none; }
+}
+@layer scenes {
+#landlords .ll__list > li { view-timeline: --landlords-item block; view-timeline-inset: 0; }
+#landlords .ll__list > li > .ll__fill, #landlords .ll__list > li > .m-text-4 { animation-timeline: --landlords-item; animation-range: cover 18vh cover 44vh; animation-timing-function: linear; animation-fill-mode: both; }
+#landlords .ll__list > li > .ll__fill { animation-name: landlords-span-ll-fill-scale; transform: none; }
+#landlords .ll__list > li > .m-text-4 { animation-name: landlords-span-m-text-4-color; }
 @keyframes landlords-span-ll-fill-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
 @keyframes landlords-span-m-text-4-color { 0% { color: var(--color-3); } 100% { color: var(--color-2); } }
 }
-</style>
-<style data-8b-part="scene:team">
-@layer scenes {
-[data-8b-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #team .team__grid { view-timeline: --team-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #team .team__grid > li { animation-name: team-li-team-member-deal; animation-timeline: --team-t1; animation-range: cover calc(52vh * 0.05 * var(--i) / (1 + 0.05 * (var(--n) - 1))) cover calc(52vh * (1 + 0.05 * var(--i)) / (1 + 0.05 * (var(--n) - 1))); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
-@keyframes team-li-team-member-deal { 0% { translate: var(--team-x, 0px) var(--team-y, 0px); rotate: var(--team-li-team-member-rotate-from, -9deg); scale: 0.9; } 100% { translate: 0px 0px; rotate: 0deg; scale: 1; } }
 }
 </style>
-<style data-8b-part="scene:night">
+<style data-8b-part="scene:team" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --team-p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #night { height: 230vh; view-timeline: --night-t1 block; }
-[data-8b-live] #night .night__grid { display: grid; grid-template-columns: repeat(var(--night-cols), 1fr); grid-template-rows: repeat(var(--night-rows), 1fr); }
-[data-8b-live] #night .night__cell { border-radius: var(--radius-3); background: var(--color-5); opacity: .08; animation-name: night-cell; animation-timeline: --night-t1; animation-range: contain calc(var(--night-from) * 100%) contain calc(var(--night-to) * 100%); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #night .night__cell[data-tone="light"] { background: var(--color-1); }
-@keyframes night-cell { 0% { opacity: 0.08; } 100% { opacity: var(--night-level); } }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#team .team__grid { view-timeline: --team-t1 block; view-timeline-inset: 0; }
+#team .team__grid > li { animation-name: team-li-team-member-p, team-li-team-member-rotate, team-li-team-member-scale; animation-timeline: --team-t1; animation-range: cover calc(2.2609vh * var(--i)) cover calc(45.2174vh + 2.2609vh * var(--i)); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+#team .team__grid > li { translate: calc(var(--team-p) * (var(--team-m2-cw) / 2 - (var(--team-member-x) - var(--team-m2-x)) - var(--team-member-w) / 2)) calc(var(--team-p) * (min(var(--team-m2-ch), 100vh) / 2 - (var(--team-member-y) - var(--team-m2-y)) - var(--team-member-h) / 2)); }
+@keyframes team-li-team-member-p { 0% { --team-p: 1; } 100% { --team-p: 0; } }
+@keyframes team-li-team-member-rotate { 0% { rotate: var(--team-li-team-member-rotate-from, -9deg); } 100% { rotate: 0deg; } }
+@keyframes team-li-team-member-scale { 0% { scale: 0.9; } 100% { scale: 1; } }
+}
 }
 </style>
-<style data-8b-part="scene:reviews">
+<style data-8b-part="scene:night" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --night-on { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --night-cols { syntax: '<integer>'; inherits: true; initial-value: 4; }
+@property --night-rows { syntax: '<integer>'; inherits: true; initial-value: 4; }
+@property --night-cw { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --night-ch { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --night-ox { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --night-oy { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --night-far { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --night-k { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --night-d { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --night-start { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --night-level { syntax: '<number>'; inherits: false; initial-value: 0.08; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #reviews .reviews__list { display: flex; width: max-content; }
-  [data-8b-live] #reviews .reviews__card { width: clamp(270px, 34vw, 430px); }
+#night { height: 230vh; view-timeline: --night-t block; }
+#night .night__grid {
+  --night-size: 66;
+  --night-cols: max(4, round(var(--night-grid-cw-n) / var(--night-size)));
+  --night-rows: max(4, round(var(--night-grid-ch-n) / var(--night-size)));
+  --night-cw: calc(var(--night-grid-w-n) / var(--night-cols));
+  --night-ch: calc(var(--night-grid-h-n) / var(--night-rows));
+  --night-ox: calc(var(--night-phone-x-n) + var(--night-phone-w-n) / 2 - var(--night-grid-x-n));
+  --night-oy: calc(var(--night-phone-y-n) + var(--night-phone-h-n) / 2 - var(--night-grid-y-n));
+  --night-far: max(0.001, hypot(0.5 * var(--night-cw) - var(--night-ox), 0.5 * var(--night-ch) - var(--night-oy)), hypot((var(--night-cols) - 0.5) * var(--night-cw) - var(--night-ox), 0.5 * var(--night-ch) - var(--night-oy)), hypot(0.5 * var(--night-cw) - var(--night-ox), (var(--night-rows) - 0.5) * var(--night-ch) - var(--night-oy)), hypot((var(--night-cols) - 0.5) * var(--night-cw) - var(--night-ox), (var(--night-rows) - 0.5) * var(--night-ch) - var(--night-oy)));
+  display: grid; grid-template-columns: repeat(var(--night-cols), 1fr); grid-template-rows: repeat(var(--night-rows), 1fr);
+}
+#night .night__cell {
+  --night-k: calc(sibling-index() - 1);
+  --night-d: calc(hypot((mod(var(--night-k), var(--night-cols)) + 0.5) * var(--night-cw) - var(--night-ox), (round(down, var(--night-k) / var(--night-cols), 1) + 0.5) * var(--night-ch) - var(--night-oy)) / var(--night-far));
+  --night-light: calc(1 - min(1, abs(mod(var(--night-k), 9) - 4)));
+  --night-level: calc(0.28 + 0.22 * var(--night-light) + (1 - var(--night-d)) * 0.66 + mod(var(--night-k) * 53, 7) / 7 * 0.06);
+  --night-start: calc((var(--night-d) * 0.82 + mod(var(--night-k) * 37, 13) / 13 * 0.04) / 0.98);
+  grid-column: calc(mod(var(--night-k), var(--night-cols)) + 1);
+  grid-row: calc(min(round(down, var(--night-k) / var(--night-cols), 1), var(--night-rows) - 1) + 1);
+  background: color-mix(in srgb, var(--color-1) calc(var(--night-light) * 100%), var(--color-5));
+  opacity: calc(clamp(0, var(--night-cols) * var(--night-rows) - var(--night-k), 1) * (0.08 + (var(--night-level) - 0.08) * var(--night-on)));
+  animation-name: night-cell-on; animation-timeline: --night-t; animation-range: contain calc(var(--night-start) * 100%) contain calc((var(--night-start) + 0.14286) * 100%); animation-timing-function: linear; animation-fill-mode: both;
+}
+@media (max-width: 699px) {
+  #night .night__grid { --night-size: 46; }
+}
+@keyframes night-cell-on { 0% { --night-on: 0; } 100% { --night-on: 1; } }
 }
 }
+</style>
+<style data-8b-part="scene:reviews" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] #reviews .reviews__track { view-timeline: --reviews-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #reviews .reviews__sheet { overflow-x: clip; overflow-y: clip; }
-[data-8b-live] #reviews .reviews__track > ul:nth-of-type(-n+2) { animation-timeline: --reviews-t1; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #reviews .reviews__track > ul:nth-of-type(1) { animation-name: reviews-ul-reviews-list-translate; }
-[data-8b-live] #reviews .reviews__track > ul:nth-of-type(2) { animation-name: reviews-ul-reviews-list-translate-2; }
+  #reviews .reviews__list { display: flex; width: max-content; }
+  #reviews .reviews__card { width: clamp(270px, 34vw, 430px); }
+}
+@layer scenes {
+#reviews .reviews__track { view-timeline: --reviews-t1 block; view-timeline-inset: 0; }
+#reviews .reviews__sheet { overflow-x: clip; overflow-y: clip; }
+#reviews .reviews__track > ul:nth-of-type(-n+2) { animation-timeline: --reviews-t1; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#reviews .reviews__track > ul:nth-of-type(1) { animation-name: reviews-ul-reviews-list-translate; }
+#reviews .reviews__track > ul:nth-of-type(2) { animation-name: reviews-ul-reviews-list-translate-2; }
 @keyframes reviews-ul-reviews-list-translate { 0% { translate: calc(-0.555% + 20.514vw) 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 45% { translate: 0px 0px; } 55% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: calc(-102.518% + 93.253vw) 0px; } }
 @keyframes reviews-ul-reviews-list-translate-2 { 0% { translate: calc(-102.518% + 93.253vw) 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 45% { translate: 0px 0px; } 55% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: calc(-0.555% + 20.514vw) 0px; } }
 }
+}
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op-title-wrap { animation: op-rise .95s cubic-bezier(.2, .7, .2, 1) .05s backwards; }
+  #opening .op-aside-wrap { animation: op-rise .95s cubic-bezier(.2, .7, .2, 1) .16s backwards; }
+  #opening .op-photo > img { animation: op-settle 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-ground__drift { animation: op-drift 8s ease-in-out infinite alternate; }
+  #opening[data-offscreen] .op-ground__drift { animation-play-state: paused; }
+  #opening .op-second__head > *, #opening .op-step { animation: op-rise .95s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-second__note { animation-delay: .12s; }
+  #opening .op-step { animation-delay: calc(.22s + .08s * var(--i)); }
+}
+}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Free HTML electrician website template with scroll animations and no libraries — Ohmstead","description":"Free HTML electrician website template with scroll animations and no libraries (GSAP build included), for home electricians, rewire and car charger installers and small trades. Warm cream sheets, dark green ground and one aqua accent. One HTML file, MIT, with AGENTS.md for Claude Code, Cursor and Codex. By 8B.","url":"https://8b.com/templates/ohmstead/","codeRepository":"https://github.com/8bsite/electrician-website-template","license":"https://opensource.org/licenses/MIT","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true,"image":"https://8bsite.github.io/electrician-website-template/previews/desktop.png","author":{"@type":"Organization","name":"8B","url":"https://8b.com/"}}</script>
 </head>
 <body>
 <!-- navigation: bar with the logo mark and wordmark, four links, phone and a Book a visit button; a Menu button and full-screen overlay on narrow screens -->
-<header id="navigation" data-8b-section="navigation">
+<header id="navigation" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="160px">
   <div class="nav__bar">
     <a class="nav__logo" href="#opening" aria-label="Ohmstead, back to the top">
       <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 6Q0 0 6 0H10Q13 0 13 3V8Q13 11 16 11H21Q24 11 24 14V18Q24 24 18 24H6Q0 24 0 18Z"/></svg>
@@ -559,12 +622,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a data-8b-placeholder="phone" class="m-link" href="tel:+441140000000">0114 000 0000</a>
       <a class="m-btn-2" href="#contact"><span class="m-btn-2__label">Book a visit</span></a>
     </div>
-    <button class="m-icon-btn nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-icon-btn__label">Menu</span><span class="m-icon-btn__lines" aria-hidden="true"></span></button>
+    <button class="m-icon-btn nav__menu" type="button" popovertarget="menu"><span class="m-icon-btn__label">Menu</span><span class="m-icon-btn__lines" aria-hidden="true"></span></button>
   </div>
-  <div class="menu" id="menu" hidden>
+  <div class="menu" id="menu" popover>
     <div class="menu__top">
       <span class="m-text-4">Ohmstead</span>
-      <button class="m-icon-btn menu__close" type="button" aria-expanded="true" aria-controls="menu"><span class="m-icon-btn__label">Close</span><span class="m-icon-btn__lines" aria-hidden="true"></span></button>
+      <button class="m-icon-btn menu__close" type="button" aria-expanded="true" aria-controls="menu" popovertarget="menu" popovertargetaction="hide" autofocus><span class="m-icon-btn__label">Close</span><span class="m-icon-btn__lines" aria-hidden="true"></span></button>
     </div>
     <nav aria-label="Menu">
       <ul class="menu__links">
@@ -580,7 +643,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a data-8b-placeholder="phone" class="m-link" href="tel:+441140000000">0114 000 0000</a>
     </div>
   </div>
-</header>
+<span class="mark navigation-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 63px" aria-hidden="true" hidden></span></header>
 
 <main>
 <!-- opening: one aqua sheet with the h1, a short note, two links and a numbered three-step process (animation: scene:opening) -->
@@ -594,7 +657,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <div class="op-second__cta"><a class="m-btn-2" href="#contact"><span class="m-btn-2__label">Book a visit</span></a><a class="m-link" href="#prices">See fixed prices</a></div>
         </div>
       </div>
-      <ol class="op-steps" data-8b-items=":scope > li">
+      <ol class="op-steps" data-8b-items>
         <li class="op-step m-rule">
           <span class="op-step__no m-text-5" aria-hidden="true"></span>
           <h3 class="m-text-4">We come and look</h3>
@@ -624,7 +687,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
     </div>
     <div class="rooms__body">
-      <ol class="rooms__list" data-8b-items=":scope > li" data-8b-fixed="6">
+      <ol class="rooms__list" data-8b-items data-8b-fixed="6">
         <li class="rooms__row">
           <h3 class="m-text-3 rooms__name">Kitchen</h3>
           <p class="m-text-6">Extra sockets at worktop height, lighting under the cabinets and a circuit of its own for the oven and the hob.</p>
@@ -650,29 +713,29 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <p class="m-text-6">A modern board with protection on every circuit, so one fault switches off one room instead of the whole house.</p>
         </li>
       </ol>
-      <div class="rooms__frame" data-8b-items=":scope > figure" data-8b-fixed="6">
+      <div class="rooms__frame" data-8b-items data-8b-fixed="6">
         <figure class="m-notch rooms__photo">
           <img src="https://images.unsplash.com/photo-1643949915197-2984de8bbd92?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8a2l0Y2hlbiUyMHBlbmRhbnQlMjBsaWdodHMlMjBpbnRlcmlvcnxlbnwxfDF8fHwxNzkxNDEzMzk1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A pale kitchen with lighting glowing under the wall cabinets" width="1200" height="1500" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: worktop sockets</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="https://images.unsplash.com/photo-1642755623069-eb720c326553?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YmF0aHJvb20lMjBpbnRlcmlvciUyMGxpZ2h0aW5nfGVufDF8MXx8fDE3OTE0MTMzOTZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A bathroom basin under a round mirror lit from behind" width="1200" height="1500" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1642755623069-eb720c326553?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YmF0aHJvb20lMjBpbnRlcmlvciUyMGxpZ2h0aW5nfGVufDF8MXx8fDE3OTE0MTMzOTZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A bathroom basin under a round mirror lit from behind" width="1200" height="1500" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: a lit mirror</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="https://images.unsplash.com/photo-1698870157085-11632d2ddef8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGl2aW5nJTIwcm9vbSUyMGxhbXAlMjBldmVuaW5nfGVufDF8MXx8fDE3OTE0MTMzOTd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A living room in the evening, lamps lit beside a sofa and tall windows" width="1200" height="1796" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1698870157085-11632d2ddef8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGl2aW5nJTIwcm9vbSUyMGxhbXAlMjBldmVuaW5nfGVufDF8MXx8fDE3OTE0MTMzOTd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A living room in the evening, lamps lit beside a sofa and tall windows" width="1200" height="1796" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: wall lights</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="https://images.unsplash.com/photo-1788894499164-2df2512adaed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z2FyZGVuJTIwbGlnaHRzJTIwZHVzayUyMGhvdXNlfGVufDF8MXx8fDE3OTE0MTMzOTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A stone house at dusk with outdoor lights glowing along its walls" width="1200" height="1800" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1788894499164-2df2512adaed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Z2FyZGVuJTIwbGlnaHRzJTIwZHVzayUyMGhvdXNlfGVufDF8MXx8fDE3OTE0MTMzOTh8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A stone house at dusk with outdoor lights glowing along its walls" width="1200" height="1800" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: path lights</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="https://images.unsplash.com/photo-1765272088009-100c96a4cd4e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZWxlY3RyaWMlMjBjYXIlMjBjaGFyZ2luZyUyMGhvbWUlMjBkcml2ZXdheXxlbnwxfDF8fHwxNzkxNDEzNDE5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=640&q=60" alt="A white electric car plugged into a wall charger beside a green wall" width="1200" height="1800" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1765272088009-100c96a4cd4e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZWxlY3RyaWMlMjBjYXIlMjBjaGFyZ2luZyUyMGhvbWUlMjBkcml2ZXdheXxlbnwxfDF8fHwxNzkxNDEzNDE5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=540&q=60" alt="A white electric car plugged into a wall charger beside a green wall" width="1200" height="1800" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: a car charger</span></div>
         </figure>
         <figure class="m-notch rooms__photo">
-          <img src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZWxlY3RyaWNpYW4lMjB3b3JraW5nJTIwaG9tZXxlbnwxfDB8fHwxNzkxNDEzMzg2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1150&q=60" alt="An electrician in a cap working inside an open fuse board" width="1200" height="675" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1660330590022-9f4ff56b63f6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8ZWxlY3RyaWNpYW4lMjB3b3JraW5nJTIwaG9tZXxlbnwxfDB8fHwxNzkxNDEzMzg2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=960&q=60" alt="An electrician in a cap working inside an open fuse board" width="1200" height="675" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Most asked: a board upgrade</span></div>
         </figure>
       </div>
@@ -685,13 +748,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="m-text-2 tidy__title" id="tidy-title" data-8b-motion="lines" data-8b-split="lines">We leave the place tidier than we found it</h2>
   <div class="tidy__grid">
     <figure class="m-notch-2 tidy__wide" data-8b-motion="notch">
-      <img src="https://images.unsplash.com/photo-1721395286594-8913b06056eb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGVtcHR5JTIwYnJpZ2h0JTIwcm9vbSUyMHJlbm92YXRpb258ZW58MXwwfHx8MTc5MTQxMzQyMnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=870&q=60" alt="A finished room with a pale wood floor and freshly painted white walls" width="1400" height="933" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1721395286594-8913b06056eb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGVtcHR5JTIwYnJpZ2h0JTIwcm9vbSUyMHJlbm92YXRpb258ZW58MXwwfHx8MTc5MTQxMzQyMnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=750&q=60" alt="A finished room with a pale wood floor and freshly painted white walls" width="1400" height="933" loading="lazy">
       <div class="m-notch-2__tab"><span class="m-text-5">A rewire, day seven</span></div>
     </figure>
     <figure class="m-notch-2 tidy__small" data-8b-motion="notch">
-      <img src="https://images.unsplash.com/photo-1788855865596-6507bff9fa8b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZWxlY3RyaWNpYW4lMjBpbnN0YWxsaW5nJTIwbGlnaHR8ZW58MXwxfHx8MTc5MTQxMzM4N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" alt="An electrician hanging a pendant light against a slatted wooden wall" width="900" height="1125" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1788855865596-6507bff9fa8b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZWxlY3RyaWNpYW4lMjBpbnN0YWxsaW5nJTIwbGlnaHR8ZW58MXwxfHx8MTc5MTQxMzM4N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=350&q=60" alt="An electrician hanging a pendant light against a slatted wooden wall" width="900" height="1125" loading="lazy">
     </figure>
-    <ul class="tidy__notes" data-8b-items=":scope > li">
+    <ul class="tidy__notes" data-8b-items>
       <li class="m-rule" data-8b-motion="rule">
         <h3 class="m-text-4">Floors covered from the door in</h3>
         <p class="m-text-7">Dust sheets and boot covers go down before the first tool comes out of the van.</p>
@@ -717,7 +780,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <div class="charge__sheet m-surface">
       <h2 class="m-text-3" id="charge-title">Plug in on the drive, wake up full</h2>
       <p class="m-text-6">Car chargers, solar panels and home batteries, fitted by the same team that checks your supply first. We size the charger to your house, not to a brochure.</p>
-      <ul class="charge__list" data-8b-items=":scope > li">
+      <ul class="charge__list" data-8b-items>
         <li class="m-text">A 7 kW charger matched to your supply</li>
         <li class="m-text">Load balancing, so the car and the oven can share</li>
         <li class="m-text">Off-peak charging set up on your phone before we leave</li>
@@ -743,12 +806,12 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <a class="m-btn" href="#contact"><span class="m-btn__label">Book a landlord check</span><svg class="m-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     </div>
-    <ol class="ll__list" data-8b-items=":scope > li" aria-label="What a landlord check covers">
-      <li class="ll__row"><span class="m-text-4 ll__item">Fuse board and trip times</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span></li>
-      <li class="ll__row"><span class="m-text-4 ll__item">Earthing and bonding to gas and water</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span></li>
-      <li class="ll__row"><span class="m-text-4 ll__item">Every socket, switch and light fitting</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span></li>
-      <li class="ll__row"><span class="m-text-4 ll__item">Smoke and heat alarms, linked</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span></li>
-      <li class="ll__row"><span class="m-text-4 ll__item">Report sent to you the same day</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span></li>
+    <ol class="ll__list" data-8b-items aria-label="What a landlord check covers">
+      <li class="ll__row"><span class="m-text-4 ll__item">Fuse board and trip times</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span><span class="mark landlords-mark-1" data-8b-motion="mark" data-8b-enter="58.6% toggle" style="top: 0%" aria-hidden="true" hidden></span></li>
+      <li class="ll__row"><span class="m-text-4 ll__item">Earthing and bonding to gas and water</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span><span class="mark landlords-mark-2" data-8b-motion="mark" data-8b-enter="58.6% toggle" style="top: 0%" aria-hidden="true" hidden></span></li>
+      <li class="ll__row"><span class="m-text-4 ll__item">Every socket, switch and light fitting</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span><span class="mark landlords-mark-3" data-8b-motion="mark" data-8b-enter="58.6% toggle" style="top: 0%" aria-hidden="true" hidden></span></li>
+      <li class="ll__row"><span class="m-text-4 ll__item">Smoke and heat alarms, linked</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span><span class="mark landlords-mark-4" data-8b-motion="mark" data-8b-enter="58.6% toggle" style="top: 0%" aria-hidden="true" hidden></span></li>
+      <li class="ll__row"><span class="m-text-4 ll__item">Report sent to you the same day</span><span class="ll__state"><span class="m-badge ll__due">Due</span><span class="m-badge-2 ll__done">Passed</span></span><span class="ll__fill" aria-hidden="true"></span><span class="mark landlords-mark-5" data-8b-motion="mark" data-8b-enter="58.6% toggle" style="top: 0%" aria-hidden="true" hidden></span></li>
     </ol>
   </div>
 </section>
@@ -761,7 +824,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text-7">Prices include parts, testing, the certificate and VAT. Anything bigger gets a written quote after a free visit.</p>
     </div>
   </div>
-  <dl class="prices__list" data-8b-items=":scope > div">
+  <dl class="prices__list" data-8b-items>
     <div class="prices__row" data-8b-motion="rule" data-rule-axis="x"><dt class="m-text-4 prices__job">Extra double socket</dt><dd class="m-text-7 prices__inc">On an existing circuit, chased in and made good</dd><dd class="m-text-4 prices__amount">from £95</dd></div>
     <div class="prices__row" data-8b-motion="rule" data-rule-axis="x"><dt class="m-text-4 prices__job">Light fitting changed</dt><dd class="m-text-7 prices__inc">Per fitting, where the wiring is already there</dd><dd class="m-text-4 prices__amount">from £45</dd></div>
     <div class="prices__row" data-8b-motion="rule" data-rule-axis="x"><dt class="m-text-4 prices__job">Outdoor socket</dt><dd class="m-text-7 prices__inc">Weatherproof, on its own protected circuit</dd><dd class="m-text-4 prices__amount">from £140</dd></div>
@@ -782,16 +845,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-6">Nine electricians, all employed by us and none subcontracted. The person who quotes is usually the person who fits, and they will still be here when you call next year.</p>
       </div>
     </div>
-    <ul class="team__grid" data-8b-items=":scope > li">
-      <li class="team__member" style="--team-li-team-member-rotate-from: -9deg">
+    <ul class="team__grid" data-8b-items data-8b-box="team-m2@section">
+      <li class="team__member" data-8b-box="team-member" style="--team-li-team-member-rotate-from: -9deg">
         <figure class="m-notch team__photo">
-          <img src="https://images.unsplash.com/photo-1782592273846-f5c5a336a926?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdCUyMHdvcmt3ZWFyfGVufDF8MXx8fDE3OTE0MTM0NTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="Jess Okafor in patchwork overalls in front of a wall of tools" width="800" height="1080" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1782592273846-f5c5a336a926?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8ZmVtYWxlJTIwZW5naW5lZXIlMjBwb3J0cmFpdCUyMHdvcmt3ZWFyfGVufDF8MXx8fDE3OTE0MTM0NTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Jess Okafor in patchwork overalls in front of a wall of tools" width="800" height="1080" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Lighting</span></div>
         </figure>
         <h3 class="m-text-4">Jess Okafor</h3>
         <p class="m-text-6">Lighting and smart homes</p>
       </li>
-      <li class="team__member" style="--team-li-team-member-rotate-from: 5deg">
+      <li class="team__member" data-8b-box="team-member" style="--team-li-team-member-rotate-from: 5deg">
         <figure class="m-notch team__photo">
           <img src="https://images.unsplash.com/photo-1791164080237-9940a2657f38?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29ya2VyJTIwcG9ydHJhaXQlMjBzbWlsaW5nJTIwb3ZlcmFsbHN8ZW58MXwxfHx8MTc5MTQxMzQzM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Dan Whitlow smiling in work overalls, sitting on stone steps" width="800" height="1200" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Rewires</span></div>
@@ -799,17 +862,17 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <h3 class="m-text-4">Dan Whitlow</h3>
         <p class="m-text-6">Rewires and fuse boards</p>
       </li>
-      <li class="team__member" style="--team-li-team-member-rotate-from: -4deg">
+      <li class="team__member" data-8b-box="team-member" style="--team-li-team-member-rotate-from: -4deg">
         <figure class="m-notch team__photo">
-          <img src="https://images.unsplash.com/photo-1783323260513-fb1857ac515c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHdvcmtlciUyMHBvcnRyYWl0JTIwc21pbGluZyUyMG92ZXJhbGxzfGVufDF8MXx8fDE3OTE0MTM0MzN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="Ray Brennan in blue workwear standing in a garage workshop" width="800" height="981" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1783323260513-fb1857ac515c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTJ8fHdvcmtlciUyMHBvcnRyYWl0JTIwc21pbGluZyUyMG92ZXJhbGxzfGVufDF8MXx8fDE3OTE0MTM0MzN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=300&q=60" alt="Ray Brennan in blue workwear standing in a garage workshop" width="800" height="981" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Testing</span></div>
         </figure>
         <h3 class="m-text-4">Ray Brennan</h3>
         <p class="m-text-6">Landlord reports and testing</p>
       </li>
-      <li class="team__member" style="--team-li-team-member-rotate-from: 8deg">
+      <li class="team__member" data-8b-box="team-member" style="--team-li-team-member-rotate-from: 8deg">
         <figure class="m-notch team__photo">
-          <img src="https://images.unsplash.com/photo-1782105208181-c5b3b8996ad8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d29ya2VyJTIwcG9ydHJhaXQlMjBzbWlsaW5nJTIwb3ZlcmFsbHN8ZW58MXwxfHx8MTc5MTQxMzQzM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" alt="Tom Lau smiling in a blue work jacket, leaning on a hand truck" width="800" height="1422" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1782105208181-c5b3b8996ad8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d29ya2VyJTIwcG9ydHJhaXQlMjBzbWlsaW5nJTIwb3ZlcmFsbHN8ZW58MXwxfHx8MTc5MTQxMzQzM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=270&q=60" alt="Tom Lau smiling in a blue work jacket, leaning on a hand truck" width="800" height="1422" loading="lazy">
           <div class="m-notch__tab"><span class="m-text-5">Chargers</span></div>
         </figure>
         <h3 class="m-text-4">Tom Lau</h3>
@@ -828,7 +891,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-6">Something else? Call <a data-8b-placeholder="phone" class="m-link" href="tel:+441140000000">0114 000 0000</a> and whoever answers can usually tell you straight away.</p>
       </div>
     </div>
-    <div class="faq__list" data-8b-items=":scope > details">
+    <div class="faq__list" data-8b-items>
       <details class="faq__item"><summary class="m-text-4">Do you charge for the first visit?</summary><p class="m-text-6">No. The visit and the written quote are free, and there is no obligation to book the work.</p></details>
       <details class="faq__item"><summary class="m-text-4">Are you registered and insured?</summary><p class="m-text-6">Yes. Work that has to be notified to building control is notified by us, every job comes with its certificate, and we carry five million pounds of public liability cover.</p></details>
       <details class="faq__item"><summary class="m-text-4">Can we stay in the house during a rewire?</summary><p class="m-text-6">Most families do. We work room by room, keep power on in the rooms you use each night and plan the kitchen and bathroom days with you.</p></details>
@@ -842,11 +905,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- night: dark stage with the out-of-hours number while a grid of cells lights up around it (animation: scene:night) -->
 <section id="night" class="u-ground" data-8b-section="night" aria-labelledby="night-title">
   <div class="night__stage">
-    <div class="night__grid" aria-hidden="true"></div>
+    <div class="night__grid" aria-hidden="true" data-8b-box="night-grid@section"><i class="night__cell" data-8b-copies="599"></i></div>
     <div class="night__panel">
       <h2 class="m-text-2" id="night-title">Lights out at 2 a.m.?</h2>
       <p class="m-text-7">One of us answers the out-of-hours line, not a call centre. Most callouts in Sheffield are reached within the hour, and we make the house safe before we talk about anything else.</p>
-      <a data-8b-placeholder="phone" class="m-link-2 night__phone" href="tel:+441140000001"><span class="m-text-3">0114 000 0001</span></a>
+      <a data-8b-placeholder="phone" class="m-link-2 night__phone" href="tel:+441140000001" data-8b-box="night-phone@section"><span class="m-text-3">0114 000 0001</span></a>
       <p class="m-text-5">Emergency callout £95, the first hour included</p>
     </div>
   </div>
@@ -862,13 +925,13 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
     </div>
     <div class="reviews__track">
-      <ul class="reviews__list" data-8b-items=":scope > li">
+      <ul class="reviews__list" data-8b-items>
         <li class="reviews__card"><blockquote class="m-text">“They found the fault in twenty minutes after two other firms had given up on it.”</blockquote><p class="m-text-6">Priya, Crookes · fault finding</p></li>
         <li class="reviews__card"><blockquote class="m-text">“Full rewire with two kids at home. Every evening the rooms were usable and swept.”</blockquote><p class="m-text-6">Mark, Walkley · rewire</p></li>
         <li class="reviews__card"><blockquote class="m-text">“The quote was the bill. Not a pound more, and they explained every line of it.”</blockquote><p class="m-text-6">Hannah, Nether Edge · fuse board</p></li>
         <li class="reviews__card"><blockquote class="m-text">“Charger on the drive in half a day, and they set the cheap night rate up for me.”</blockquote><p class="m-text-6">Colin, Dore · car charger</p></li>
       </ul>
-      <ul class="reviews__list" data-8b-items=":scope > li">
+      <ul class="reviews__list" data-8b-items>
         <li class="reviews__card"><blockquote class="m-text">“Six flats tested in one morning, reports in my inbox by tea time.”</blockquote><p class="m-text-6">Amrit, landlord · reports</p></li>
         <li class="reviews__card"><blockquote class="m-text">“Jess sorted the kitchen lighting and made it look like it had always been there.”</blockquote><p class="m-text-6">Ellie, Hillsborough · lighting</p></li>
         <li class="reviews__card"><blockquote class="m-text">“Answered at midnight, here by quarter to one, power back on by two.”</blockquote><p class="m-text-6">Sam, Heeley · emergency</p></li>
@@ -933,112 +996,83 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <p class="footer__small m-text-7">© 2026 Ohmstead Electrical Ltd. Registered in England. · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
 </footer>
 
-<script data-8b-part="section-script:navigation">
-(() => {
-  const root = document.getElementById('navigation');
-  const menu = document.getElementById('menu');
-  const openBtn = root.querySelector('.nav__menu');
-  const closeBtn = root.querySelector('.menu__close');
-  let last = window.scrollY;
-  const onScroll = () => {
-    const y = window.scrollY;
-    const delta = y - last;
-    if (Math.abs(delta) < 4) return;
-    root.toggleAttribute('data-floating', y > 60);
-    root.toggleAttribute('data-hidden', delta > 0 && y > 160);
-    last = y;
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  const setMenu = open => {
-    menu.hidden = !open;
-    root.toggleAttribute('data-menu-open', open);
-    openBtn.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); closeBtn.focus(); } else { window.motionKit?.wheel?.start(); openBtn.focus({ preventScroll: true }); }
-  };
-  openBtn.addEventListener('click', () => setMenu(true));
-  closeBtn.addEventListener('click', () => setMenu(false));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
-  const links = [...root.querySelectorAll('.nav__links a')];
-  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && targets.length) {
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const link = links.find(a => a.getAttribute('href') === '#' + entry.target.id);
-        if (link) link.toggleAttribute('aria-current', entry.isIntersecting);
-        if (link && entry.isIntersecting) link.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    targets.forEach(t => spy.observe(t));
-  }
-})();
-</script>
 
-<script data-8b-part="section-script:contact">
-(() => {
-  const form = document.querySelector('#contact .contact__form');
-  const status = form.querySelector('.contact__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    status.hidden = false;
-    form.reset();
-  });
-})();
-</script>
 
-<script data-8b-part="motion-kit">
+<script data-8b-part="8b">
 (() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
 document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1052,44 +1086,31 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = parseFloat(element.getAttribute('data-8b-enter'));
-return own >= 0 && own <= 100 ? own / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment);
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
 const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
@@ -1105,11 +1126,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1120,18 +1138,12 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
@@ -1145,89 +1157,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px' });
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
 document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const seen = new Set(), loops = new Map();
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
 const watch = new IntersectionObserver(entries => {
 entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
 loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
 });
-const scan = () => document.getAnimations().forEach(animation => {
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || loops.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-const section = element.closest('section,header,footer') || element;
-loops.set(element, section);
-watch.observe(element);
-watch.observe(section);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:charge">
-motionKit.scene('charge', () => {
-  const panel = document.querySelector('#charge .charge__panel');
-  const sheet = panel.querySelector('.charge__sheet');
-  const tab = panel.querySelector('.charge__tab');
-  motionKit.measure(() => motionKit.set(tab, { '--charge-travel': `${panel.clientWidth - (sheet.offsetLeft + tab.offsetLeft) + 24}px` }));
-});
-</script>
-<script data-8b-part="scene-script:team">
-motionKit.scene('team', () => {
-  const grid = document.querySelector('#team .team__grid');
-  motionKit.measure(() => [...grid.children].forEach(member => motionKit.set(member, {
-    '--team-x': `${grid.clientWidth / 2 - (member.offsetLeft + member.offsetWidth / 2)}px`,
-    '--team-y': `${Math.min(grid.clientHeight, innerHeight) / 2 - (member.offsetTop + member.offsetHeight / 2)}px`
-  })));
-});
-</script>
-<script data-8b-part="scene-script:night">
-motionKit.scene('night', () => {
-  const section = document.getElementById('night');
-  const grid = section.querySelector('.night__grid');
-  const origin = section.querySelector('.night__phone');
-  motionKit.measure(() => {
-    const size = innerWidth < 700 ? 46 : 66;
-    const cols = Math.max(4, Math.round(grid.clientWidth / size));
-    const rows = Math.max(4, Math.round(grid.clientHeight / size));
-    motionKit.set(grid, { '--night-cols': cols, '--night-rows': rows });
-    if (grid.children.length !== cols * rows) grid.replaceChildren(...Array.from({ length: cols * rows }, (_, i) => {
-      const cell = document.createElement('i');
-      cell.className = 'night__cell';
-      if (i % 9 === 4) cell.dataset.tone = 'light';
-      return cell;
-    }));
-    const g = grid.getBoundingClientRect(), o = origin.getBoundingClientRect();
-    const ox = o.left + o.width / 2 - g.left, oy = o.top + o.height / 2 - g.top;
-    const cw = g.width / cols, ch = g.height / rows;
-    const dist = Array.from({ length: cols * rows }, (_, i) => Math.hypot((i % cols + 0.5) * cw - ox, (Math.floor(i / cols) + 0.5) * ch - oy));
-    const far = Math.max(...dist) || 1;
-    const at = dist.map((d, i) => d / far * 0.82 + (i * 37) % 13 / 13 * 0.04);
-    const total = Math.max(...at) + 0.14;
-    [...grid.children].forEach((cell, i) => motionKit.set(cell, {
-      '--night-from': at[i] / total,
-      '--night-to': (at[i] + 0.14) / total,
-      '--night-level': (cell.dataset.tone === 'light' ? 0.5 : 0.28) + (1 - dist[i] / far) * 0.66 + (i * 53) % 7 / 7 * 0.06
-    }));
-  });
-});
 </script>
 <!-- demo only: link to the template's page on 8b.com -->
 <div style="position:fixed;right:16px;bottom:16px;z-index:2147483647"><a class="m-btn" href="https://8b.com/templates/ohmstead/" target="_blank" rel="noopener"><span class="m-btn__label">Free 8B template. Get it →</span><svg class="m-btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
