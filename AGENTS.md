@@ -14,13 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:navigation`: `.nav__menu` `.menu__close` `.nav__links`
-  - `section-script:contact`: `.contact__form` `.contact__status`
-  - `scene-script:charge`: `.charge__panel` `.charge__sheet` `.charge__tab`
-  - `scene-script:team`: `.team__grid`
-  - `scene-script:night`: `.night__grid` `.night__phone` `data-tone`
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Ohmstead` is 8.
 - The wordmark "Ohmstead" in the footer is sized by style="--len:8", the number of characters of the word; update it when you rename the business.
 - The rooms are fixed at six rows and six photos in the frame (data-8b-fixed="6"): the CSS gives each row its own scroll timeline by :nth-of-type and opens the photo in the same position, so keep six rooms with one photo each, in the same order.
@@ -39,7 +33,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Phone links (navigation, menu, FAQ, contact, footer) and the out-of-hours number link in the night section: now tel: links to two placeholder numbers; owner's target: your office phone and your out-of-hours phone in tel: form (+44...).
 - Email links in the contact details and the footer: now mailto: links to a placeholder address; owner's target: your office email.
 - Request a visit button of the form: now a script that checks name and phone, shows a thank-you line and clears the form; nothing is sent; owner's target: your form endpoint (Formspree, Netlify Forms) or your CRM form, and drop the thank-you script.
-- The form in `#contact` (fields `name`, `phone`, `postcode`, `job`, `message`) sends nothing; `section-script:contact` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#contact` (fields `name`, `phone`, `postcode`, `job`, `message`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Ohmstead (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (14, Unsplash: rooms 6, tidy 2, charge 1, team 4, contact 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
