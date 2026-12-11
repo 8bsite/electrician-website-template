@@ -1,0 +1,13 @@
+/* scene:landlords: from the HTML version's <style data-8b-part="scene:landlords"> block */
+@layer template.scenes {
+[data-8b-live] #landlords .ll__list > li { view-timeline: --landlords-item block; view-timeline-inset: 0; }
+[data-8b-live] #landlords .ll__list > li > .ll__fill, [data-8b-live] #landlords .ll__list > li > .m-text-4, [data-8b-live] #landlords .ll__state > * { animation-timeline: --landlords-item; animation-range: cover 18vh cover 44vh; animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #landlords .ll__list > li > .ll__fill { animation-name: landlords-span-ll-fill-scale; transform: none; }
+[data-8b-live] #landlords .ll__list > li > .m-text-4 { animation-name: landlords-span-m-text-4-color; }
+[data-8b-live] #landlords .ll__due { display: inline-flex; animation-name: landlords-due; }
+[data-8b-live] #landlords .ll__done { animation-name: landlords-done; }
+@keyframes landlords-due { 0%, 90% { display: inline-flex; } 90.01%, 100% { display: none; } }
+@keyframes landlords-done { 0%, 90% { display: none; } 90.01%, 100% { display: inline-flex; } }
+@keyframes landlords-span-ll-fill-scale { 0% { scale: 0 1; } 100% { scale: 1; } }
+@keyframes landlords-span-m-text-4-color { 0% { color: var(--color-3); } 100% { color: var(--color-2); } }
+}

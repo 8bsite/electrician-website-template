@@ -1,0 +1,30 @@
+/* scene:rooms: from the HTML version's <style data-8b-part="scene:rooms"> block */
+@layer template.scenes {
+[data-8b-live] #rooms .rooms__frame > figure { z-index: calc(1 + var(--i) * 1); }
+[data-8b-live] #rooms { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); timeline-scope: --rooms-t2, --rooms-t3, --rooms-t4, --rooms-t5, --rooms-t6; }
+[data-8b-live] #rooms .rooms__list > li { view-timeline-inset: 0; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(1) { view-timeline: --rooms-item block; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(2) { view-timeline: --rooms-item block, --rooms-t2 block; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(3) { view-timeline: --rooms-item block, --rooms-t3 block; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(4) { view-timeline: --rooms-item block, --rooms-t4 block; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(5) { view-timeline: --rooms-item block, --rooms-t5 block; }
+[data-8b-live] #rooms .rooms__list > li:nth-of-type(6) { view-timeline: --rooms-item block, --rooms-t6 block; }
+[data-8b-live] #rooms .rooms__list > li > .m-text-3 { color: color-mix(in srgb, var(--color-2) calc(40% + 60% * var(--rooms-ink)), var(--color-1)); animation-name: rooms-h3-m-text-3-color; animation-timeline: --rooms-item; animation-range: cover 22vh cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__list > li:last-of-type > .m-text-3 { animation-name: rooms-h3-m-text-3-color-6; animation-range: cover 22vh cover calc(30% + 3.4vh); }
+[data-8b-live] #rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)), [data-8b-live] #rooms .rooms__frame > figure:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5), :nth-of-type(6)) > img { animation-range: cover 30vh cover 62vh; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(2) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t2; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(2) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t2; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(3) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t3; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(3) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t3; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(4) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t4; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(4) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t4; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(5) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t5; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(5) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t5; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(6) { animation-name: rooms-figure-m-notch-clippath; animation-timeline: --rooms-t6; animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; }
+[data-8b-live] #rooms .rooms__frame > figure:nth-of-type(6) > img { animation-name: rooms-figure-m-notch-img-scale; animation-timeline: --rooms-t6; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@property --rooms-ink { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes rooms-h3-m-text-3-color { 0% { --rooms-ink: 0; } 30% { --rooms-ink: 1; } 70% { --rooms-ink: 1; } 100% { --rooms-ink: 0; } }
+@keyframes rooms-figure-m-notch-clippath { 0% { clip-path: inset(0% 0% 100% 100%); } 100% { clip-path: inset(0%); } }
+@keyframes rooms-figure-m-notch-img-scale { 0% { scale: 1.2; } 100% { scale: 1; } }
+@keyframes rooms-h3-m-text-3-color-6 { 0% { --rooms-ink: 0; } 100% { --rooms-ink: 1; } }
+}

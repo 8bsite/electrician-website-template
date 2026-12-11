@@ -1,0 +1,26 @@
+/* section:navigation: from the HTML version's <style data-8b-part="section:navigation"> block */
+@layer template.sections {
+#navigation { position: fixed; z-index: 50; inset: 0 0 auto 0; pointer-events: none; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
+#navigation[data-floating] { transform: translateY(calc(-1 * var(--space-1))); }
+#navigation[data-hidden] { transform: translateY(calc(-100% - 24px)); }
+#navigation[data-menu-open] { transform: none; transition: none; }
+#navigation .nav__bar { pointer-events: auto; display: flex; align-items: center; gap: clamp(16px, 2.4vw, 40px); margin: calc(var(--space-1) + clamp(8px, 1.2vw, 18px)) var(--space-1) 0; padding: 14px var(--space-2); border-radius: var(--radius-1); background: transparent; color: var(--color-2); transition: background-color .3s, box-shadow .3s; }
+#navigation[data-floating] .nav__bar { background: var(--color-1); box-shadow: var(--shadow-1); }
+#navigation .nav__logo { display: inline-flex; align-items: center; gap: 9px; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; padding: 6px 0; }
+#navigation .nav__mark { width: 22px; height: 22px; fill: var(--color-2); }
+#navigation .nav__links { margin-left: clamp(24px, 9vw, 150px); }
+#navigation .nav__links ul { display: flex; gap: clamp(18px, 2.4vw, 36px); }
+#navigation .nav__end { display: flex; align-items: center; gap: 22px; margin-left: auto; }
+#navigation .nav__menu { display: none; margin-left: auto; }
+#navigation .menu { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 28px; padding: 22px var(--space-3) 32px; background: var(--color-1); color: var(--color-2); overflow-y: auto; pointer-events: auto; }
+#navigation .menu[hidden] { display: none; }
+#navigation .menu__top { display: flex; justify-content: space-between; align-items: center; padding: 0 8px; }
+#navigation .menu__links { display: grid; gap: 6px; padding: 0 8px; }
+#navigation .menu__links a { display: block; padding: 6px 0; border-bottom: 1px solid var(--color-4); }
+#navigation .menu__end { display: grid; gap: 16px; justify-items: start; padding: 0 8px; margin-top: auto; }
+@media (max-width: 900px) {
+  #navigation .nav__links, #navigation .nav__end { display: none; }
+  #navigation .nav__menu { display: inline-flex; }
+  #navigation .nav__bar { margin-top: calc(var(--space-1) + 4px); padding: 10px 12px 10px 16px; }
+}
+}

@@ -63,7 +63,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=elect
 ## Questions
 
 **Can I use this design with other AI tools?**  
-Yes. The electrician website design prompt on this page works without the template in Claude Code, Codex, Cursor, Lovable, v0 or Bolt, and [a Replit button](https://8b.com/templates/for-replit/) fills it in. With the template, download index.html and AGENTS.md into an empty folder, open it in your agent, paste the short prompt; AGENTS.md says what to keep and which facts to ask for.
+Yes. The electrician website design prompt on this page works without the template in Claude Code, Codex, Cursor, Lovable, v0 or Bolt, and a Replit button among the [Replit website examples](https://8b.com/templates/for-replit/) fills it in. With the template, download index.html and AGENTS.md into an empty folder, open it in your agent, paste the short prompt; AGENTS.md says what to keep and which facts to ask for.
 
 **Does the visit form send anything?**  
 No. The script checks that name and phone are filled in, shows a thank-you line and clears the fields. To receive requests, point the form at Formspree or Netlify Forms, or at your own CRM form, and then drop the thank-you script.
@@ -79,6 +79,15 @@ This is a good base for a one-page electrician with published prices, landlord w
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, phone, form, email) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/electrician-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

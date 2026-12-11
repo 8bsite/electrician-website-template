@@ -1,0 +1,16 @@
+/* section:tidy: from the HTML version's <style data-8b-part="section:tidy"> block */
+@layer template.sections {
+#tidy { padding: clamp(80px, 11vw, 160px) calc(var(--space-3) + var(--space-2)); }
+#tidy .tidy__title { max-width: 14em; margin-bottom: clamp(40px, 6vw, 88px); }
+#tidy .tidy__grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px) clamp(24px, 4vw, 64px); align-items: start; }
+#tidy .tidy__wide { grid-row: span 2; aspect-ratio: 4 / 3; }
+#tidy .tidy__wide .m-notch-2__tab span { display: block; padding: 10px 6px 0 12px; }
+#tidy .tidy__small { width: 72%; aspect-ratio: 4 / 5; }
+#tidy .tidy__notes { display: grid; gap: 28px; }
+#tidy .tidy__notes li { display: grid; gap: 8px; }
+@media (max-width: 900px) {
+  #tidy .tidy__grid { grid-template-columns: 1fr; }
+  #tidy .tidy__wide { grid-row: auto; }
+  #tidy .tidy__small { width: 64%; justify-self: end; }
+}
+}

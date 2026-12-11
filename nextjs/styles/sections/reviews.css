@@ -1,0 +1,12 @@
+/* section:reviews: from the HTML version's <style data-8b-part="section:reviews"> block */
+@layer template.sections {
+#reviews .reviews__sheet { margin-top: var(--space-3); overflow: hidden; }
+#reviews .reviews__head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 360px); gap: clamp(24px, 4vw, 64px); align-items: end; padding-top: clamp(24px, 4vw, 56px); }
+#reviews .reviews__track { display: grid; gap: clamp(14px, 1.6vw, 22px); margin-top: clamp(32px, 5vw, 64px); }
+#reviews .reviews__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(14px, 1.6vw, 22px); }
+#reviews .reviews__card { display: grid; align-content: space-between; gap: 18px; min-height: 210px; padding: clamp(20px, 2vw, 28px); border: 1px solid var(--color-4); border-radius: var(--radius-2); }
+@media (max-width: 900px) {
+  #reviews .reviews__head { grid-template-columns: 1fr; align-items: start; }
+  #reviews .reviews__card { min-height: 0; }
+}
+}

@@ -1,0 +1,12 @@
+/* section:night: from the HTML version's <style data-8b-part="section:night"> block */
+@layer template.sections {
+#night { position: relative; margin-top: var(--space-3); }
+#night .night__stage { position: sticky; top: 0; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: var(--space-3); overflow: hidden; }
+#night .night__grid { display: none; position: absolute; inset: var(--space-3); gap: 6px; }
+#night .night__panel { position: relative; z-index: 1; display: grid; gap: 22px; justify-items: start; max-width: 620px; margin-left: clamp(0px, 5vw, 80px); padding: var(--space-2); border-radius: var(--radius-1); background: var(--color-6); }
+#night .night__phone { padding: 6px 0; }
+@media (max-width: 900px) {
+  #night .night__stage { align-items: flex-end; }
+  #night .night__panel { margin-left: 0; }
+}
+}

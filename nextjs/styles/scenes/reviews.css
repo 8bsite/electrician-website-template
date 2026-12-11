@@ -1,0 +1,16 @@
+/* scene:reviews: from the HTML version's <style data-8b-part="scene:reviews"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #reviews .reviews__list { display: flex; width: max-content; }
+  [data-8b-live] #reviews .reviews__card { width: clamp(270px, 34vw, 430px); }
+}
+}
+@layer template.scenes {
+[data-8b-live] #reviews .reviews__track { view-timeline: --reviews-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #reviews .reviews__sheet { overflow-x: clip; overflow-y: clip; }
+[data-8b-live] #reviews .reviews__track > ul:nth-of-type(-n+2) { animation-timeline: --reviews-t1; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #reviews .reviews__track > ul:nth-of-type(1) { animation-name: reviews-ul-reviews-list-translate; }
+[data-8b-live] #reviews .reviews__track > ul:nth-of-type(2) { animation-name: reviews-ul-reviews-list-translate-2; }
+@keyframes reviews-ul-reviews-list-translate { 0% { translate: calc(-0.555% + 20.514vw) 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 45% { translate: 0px 0px; } 55% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: calc(-102.518% + 93.253vw) 0px; } }
+@keyframes reviews-ul-reviews-list-translate-2 { 0% { translate: calc(-102.518% + 93.253vw) 0px; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 45% { translate: 0px 0px; } 55% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: calc(-0.555% + 20.514vw) 0px; } }
+}

@@ -1,0 +1,7 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@layer template.scenes {
+@keyframes opening-rise { from { transform: translateY(26px); } }
+[data-8b-live] #opening .op-second__head > *, [data-8b-live] #opening .op-step { animation: opening-rise .95s cubic-bezier(.2, .7, .2, 1) backwards; }
+[data-8b-live] #opening .op-second__note { animation-delay: .12s; }
+[data-8b-live] #opening .op-step { animation-delay: calc(.22s + .08s * var(--i, 0)); }
+}

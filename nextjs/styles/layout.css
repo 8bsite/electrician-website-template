@@ -1,0 +1,6 @@
+/* layout: from the HTML version's <style data-8b-part="layout"> block */
+@layer template.layout {
+.u-ground { background: var(--color-6); color: var(--color-1); }
+.u-ground :focus-visible { outline-color: var(--color-5); }
+.u-sheet { margin: var(--space-3) var(--space-3) 0; padding: var(--space-2); }
+}

@@ -1,0 +1,14 @@
+/* section:landlords: from the HTML version's <style data-8b-part="section:landlords"> block */
+@layer template.sections {
+#landlords .ll__sheet { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 110px); margin-top: var(--space-3); padding-block: clamp(48px, 7vw, 110px); }
+#landlords .ll__intro { position: sticky; top: 120px; display: grid; gap: 24px; align-content: start; justify-items: start; }
+#landlords .ll__row { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: clamp(18px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--color-4); }
+#landlords .ll__row:first-child { border-top: 1px solid var(--color-4); }
+#landlords .ll__fill { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-2); transform-origin: 0 50%; }
+#landlords .ll__state { flex: none; }
+#landlords .ll__due { display: none; }
+@media (max-width: 900px) {
+  #landlords .ll__sheet { grid-template-columns: 1fr; }
+  #landlords .ll__intro { position: static; }
+}
+}

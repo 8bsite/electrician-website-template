@@ -1,0 +1,14 @@
+/* section:prices: from the HTML version's <style data-8b-part="section:prices"> block */
+@layer template.sections {
+#prices { padding: clamp(80px, 11vw, 160px) calc(var(--space-3) + var(--space-2)); }
+#prices .prices__head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 26vw, 360px); gap: clamp(24px, 4vw, 64px); align-items: end; }
+#prices .prices__head h2 { max-width: 12em; }
+#prices .prices__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); }
+#prices .prices__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job amount" "inc inc"; gap: 6px 20px; padding: 22px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-1) 18%, transparent); }
+#prices .prices__job { grid-area: job; }
+#prices .prices__inc { grid-area: inc; }
+#prices .prices__amount { grid-area: amount; white-space: nowrap; }
+@media (max-width: 760px) {
+  #prices .prices__head, #prices .prices__list { grid-template-columns: 1fr; }
+}
+}

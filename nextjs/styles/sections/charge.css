@@ -1,0 +1,17 @@
+/* section:charge: from the HTML version's <style data-8b-part="section:charge"> block */
+@layer template.sections {
+#charge { padding: var(--space-3) var(--space-3) 0; }
+#charge .charge__panel { position: relative; display: flex; align-items: flex-end; min-height: 118vh; padding: var(--space-2); overflow: hidden; border-radius: var(--radius-1); background: var(--color-8); }
+#charge .charge__view { position: absolute; inset: 0; }
+#charge .charge__view img { width: 100%; height: 100%; object-fit: cover; }
+#charge .charge__sheet { position: relative; display: grid; gap: 18px; justify-items: start; width: min(100%, 560px); padding: var(--space-2); }
+#charge .charge__list { width: 100%; }
+#charge .charge__list li { padding: 11px 0; border-top: 1px solid var(--color-4); }
+#charge .charge__list li:last-child { border-bottom: 1px solid var(--color-4); }
+#charge .charge__tab { position: absolute; top: 0; left: calc(100% + 14px); display: grid; gap: 4px; width: 250px; padding: 22px 24px; }
+@media (max-width: 900px) {
+  #charge .charge__panel { min-height: 0; padding: 46vh 10px 10px; }
+  #charge .charge__sheet { width: 100%; }
+  #charge .charge__tab { top: auto; left: auto; right: 0; bottom: calc(100% + 10px); width: min(250px, 80%); padding: 16px 18px; }
+}
+}
