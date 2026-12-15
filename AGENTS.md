@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `layout`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `Ohmstead` is 8.
 - The wordmark "Ohmstead" in the footer is sized by style="--len:8", the number of characters of the word; update it when you rename the business.
 - The rooms are fixed at six rows and six photos in the frame (data-8b-fixed="6"): the CSS gives each row its own scroll timeline by :nth-of-type and opens the photo in the same position, so keep six rooms with one photo each, in the same order.
@@ -57,7 +57,7 @@ All demo text, never to be invented:
 - Without JavaScript the Menu button on narrow screens cannot open the overlay (wide screens show the links), and the night grid stays empty because its cells are made by script.
 - The visit form sends nothing: its handler is a script that shows the thank-you line and clears the fields, and without JavaScript the form posts to the page itself (action "#"), so connect a form service or CRM.
 - With the scroll motion on, the night section is 230vh tall; the rooms frame is sticky in every case. Check both on short laptop screens, where the rooms frame can crowd the list.
-- Without CSS scroll-driven animation support (Firefox today) or with reduced motion on, nothing moves on load or scroll and the wheel scrolls natively: the rooms frame keeps the first photo, every landlord row shows Passed, the reviews stay two wrapped grids and the night stage shows only the number on its dark ground. The navigation bar still hides on scroll and the button hovers still run.
+- Without CSS scroll-driven animation support (older browsers) or with reduced motion on, nothing moves on load or scroll and the wheel scrolls natively: the rooms frame keeps the first photo, every landlord row shows Passed, the reviews stay two wrapped grids and the night stage shows only the number on its dark ground. The navigation bar still hides on scroll and the button hovers still run.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Ohmstead left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Ohmstead left only in class names.
